@@ -20,7 +20,6 @@ function normalizeNextPath(raw: string | null): string {
 function getProviderLabel(provider: string | null): string {
   if (provider === "kakao") return "카카오";
   if (provider === "naver") return "네이버";
-  if (provider === "google") return "Google";
   return "";
 }
 
@@ -89,7 +88,7 @@ function LoginContent() {
           </div>
         )}
 
-        {/* 3 Large Social Login Buttons */}
+        {/* 2 Large Social Login Buttons */}
         <div className="mt-7 space-y-3.5">
           <a
             href={`/api/auth/login/kakao?next=${encodedNext}`}
@@ -117,31 +116,6 @@ function LoginContent() {
               <path d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845Z" />
             </svg>
             <span>네이버로 시작하기</span>
-          </a>
-
-          <a
-            href={`/api/auth/login/google?next=${encodedNext}`}
-            className="flex h-14 w-full items-center justify-center gap-3 rounded-2xl border-2 border-slate-300 bg-white px-5 text-base font-extrabold text-slate-800 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 sm:text-lg"
-          >
-            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 shrink-0">
-              <path
-                fill="#4285F4"
-                d="M23.49 12.275c0-.85-.075-1.675-.215-2.475H12v4.69h6.45c-.28 1.5-1.125 2.775-2.395 3.625v3.01h3.875c2.265-2.085 3.56-5.16 3.56-8.85Z"
-              />
-              <path
-                fill="#34A853"
-                d="M12 24c3.24 0 5.955-1.075 7.94-2.91l-3.875-3.01c-1.075.72-2.45 1.15-4.065 1.15-3.125 0-5.77-2.11-6.715-4.945H1.28v3.105C3.255 21.31 7.31 24 12 24Z"
-              />
-              <path
-                fill="#FBBC05"
-                d="M5.285 14.285A7.22 7.22 0 0 1 4.91 12c0-.795.135-1.565.375-2.285V6.61H1.28A11.995 11.995 0 0 0 0 12c0 1.935.465 3.765 1.28 5.39l4.005-3.105Z"
-              />
-              <path
-                fill="#EA4335"
-                d="M12 4.77c1.76 0 3.34.605 4.585 1.795l3.435-3.435C17.95 1.19 15.235 0 12 0 7.31 0 3.255 2.69 1.28 6.61l4.005 3.105C6.23 6.88 8.875 4.77 12 4.77Z"
-              />
-            </svg>
-            <span>Google 계정으로 시작하기</span>
           </a>
         </div>
 

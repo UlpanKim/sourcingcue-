@@ -41,8 +41,6 @@ const AUTH_ENV_KEYS = [
   "KAKAO_CLIENT_SECRET",
   "NAVER_CLIENT_ID",
   "NAVER_CLIENT_SECRET",
-  "GOOGLE_CLIENT_ID",
-  "GOOGLE_CLIENT_SECRET",
 ] as const;
 
 let savedEnv: Record<string, string | undefined> = {};
@@ -79,7 +77,7 @@ describe("session token signing, verification, and security guards", () => {
   };
 
   it("signs and verifies valid session tokens across all supported providers", () => {
-    for (const provider of ["kakao", "naver", "google"] as const) {
+    for (const provider of ["kakao", "naver"] as const) {
       const user: SessionUser = { id: `${provider}:1001`, provider, name: "테스트셀러" };
       const token = signSessionToken(user, secret, 3600);
       expect(verifySessionToken(token, secret)).toEqual(user);
@@ -263,11 +261,9 @@ describe("OAuth 2.0 flow and protected API route guards", () => {
     });
   });
 
-  it("exchanges Naver and Google OAuth codes cleanly", async () => {
+  it("exchanges Naver OAuth code cleanly", async () => {
     process.env.NAVER_CLIENT_ID = "naver-id";
     process.env.NAVER_CLIENT_SECRET = "naver-secret";
-    process.env.GOOGLE_CLIENT_ID = "google-id";
-    process.env.GOOGLE_CLIENT_SECRET = "google-secret";
 
     vi.stubGlobal(
       "fetch",
@@ -281,12 +277,6 @@ describe("OAuth 2.0 flow and protected API route guards", () => {
             JSON.stringify({ resultcode: "00", response: { id: "nv_1", name: "박셀러" } }),
             { status: 200 },
           ),
-        )
-        .mockResolvedValueOnce(
-          new Response(JSON.stringify({ access_token: "google-tok" }), { status: 200 }),
-        )
-        .mockResolvedValueOnce(
-          new Response(JSON.stringify({ sub: "gg_1", name: "이대표" }), { status: 200 }),
         ),
     );
 
@@ -296,13 +286,6 @@ describe("OAuth 2.0 flow and protected API route guards", () => {
       reqOrigin: "http://localhost:3007",
     });
     expect(naverUser).toEqual({ id: "naver:nv_1", provider: "naver", name: "박셀러" });
-
-    const googleUser = await exchangeOAuthCodeForUser("google", {
-      code: "c2",
-      state: "s2",
-      reqOrigin: "http://localhost:3007",
-    });
-    expect(googleUser).toEqual({ id: "google:gg_1", provider: "google", name: "이대표" });
   });
 
   it("handles /api/auth/me and /api/auth/logout and blocks unauthenticated /api/analyze and /api/billing/subscribe with 401", async () => {
@@ -343,14 +326,14 @@ describe("OAuth 2.0 flow and protected API route guards", () => {
 
     // Logged in -> me returns user; logout clears sc_session cookie
     const token = signSessionToken(
-      { id: "google:777", provider: "google", name: "최셀러" },
+      { id: "kakao:777", provider: "kakao", name: "최셀러" },
       "route-guard-secret",
     );
     mockCookiesMap.set(SESSION_COOKIE_NAME, token);
 
     const meInRes = await meGet();
     expect(await meInRes.json()).toEqual({
-      user: { id: "google:777", provider: "google", name: "최셀러" },
+      user: { id: "kakao:777", provider: "kakao", name: "최셀러" },
     });
 
     const logoutRes = await logoutPost();

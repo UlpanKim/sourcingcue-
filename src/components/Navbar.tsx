@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Sparkles, CreditCard, PlusCircle, LogIn, LogOut } from "lucide-react";
 
-type AuthProvider = "kakao" | "naver" | "google";
+type AuthProvider = "kakao" | "naver";
 
 interface ClientSessionUser {
   id: string;
@@ -21,16 +21,9 @@ function ProviderBadge({ provider }: { provider: AuthProvider }) {
       </span>
     );
   }
-  if (provider === "naver") {
-    return (
-      <span className="rounded-md bg-[#03C75A] px-2 py-0.5 text-[11px] font-extrabold text-white">
-        네이버
-      </span>
-    );
-  }
   return (
-    <span className="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-extrabold text-slate-700">
-      Google
+    <span className="rounded-md bg-[#03C75A] px-2 py-0.5 text-[11px] font-extrabold text-white">
+      네이버
     </span>
   );
 }

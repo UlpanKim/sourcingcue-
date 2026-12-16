@@ -2,7 +2,7 @@ import "server-only";
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
-export type OAuthProvider = "kakao" | "naver" | "google";
+export type OAuthProvider = "kakao" | "naver";
 
 export interface SessionUser {
   id: string;
@@ -21,7 +21,7 @@ export const SESSION_TTL_SEC = 60 * 60 * 24 * 7;
 const DEV_FALLBACK_SECRET = "dev-only-insecure-secret-change-in-prod";
 
 function isValidProvider(value: unknown): value is OAuthProvider {
-  return value === "kakao" || value === "naver" || value === "google";
+  return value === "kakao" || value === "naver";
 }
 
 export function getAuthSecret(): string | null {

@@ -20,11 +20,6 @@ const PROVIDER_ENDPOINTS: Record<OAuthProvider, ProviderEndpoints> = {
     tokenUrl: "https://nid.naver.com/oauth2.0/token",
     userInfoUrl: "https://openapi.naver.com/v1/nid/me",
   },
-  google: {
-    authorizeUrl: "https://accounts.google.com/o/oauth2/v2/auth",
-    tokenUrl: "https://oauth2.googleapis.com/token",
-    userInfoUrl: "https://openidconnect.googleapis.com/v1/userinfo",
-  },
 };
 
 interface ProviderCredentials {
@@ -33,7 +28,7 @@ interface ProviderCredentials {
 }
 
 export function isValidOAuthProvider(value: string): value is OAuthProvider {
-  return value === "kakao" || value === "naver" || value === "google";
+  return value === "kakao" || value === "naver";
 }
 
 function getProviderCredentials(provider: OAuthProvider): ProviderCredentials | null {
@@ -44,15 +39,8 @@ function getProviderCredentials(provider: OAuthProvider): ProviderCredentials | 
     return { clientId, clientSecret: clientSecret || undefined };
   }
 
-  if (provider === "naver") {
-    const clientId = process.env.NAVER_CLIENT_ID?.trim();
-    const clientSecret = process.env.NAVER_CLIENT_SECRET?.trim();
-    if (!clientId || !clientSecret) return null;
-    return { clientId, clientSecret };
-  }
-
-  const clientId = process.env.GOOGLE_CLIENT_ID?.trim();
-  const clientSecret = process.env.GOOGLE_CLIENT_SECRET?.trim();
+  const clientId = process.env.NAVER_CLIENT_ID?.trim();
+  const clientSecret = process.env.NAVER_CLIENT_SECRET?.trim();
   if (!clientId || !clientSecret) return null;
   return { clientId, clientSecret };
 }
@@ -91,11 +79,6 @@ export function buildOAuthAuthorizeUrl(
   url.searchParams.set("redirect_uri", callbackUrl);
   url.searchParams.set("state", opts.state);
 
-  if (provider === "google") {
-    url.searchParams.set("scope", "openid profile");
-    url.searchParams.set("prompt", "select_account");
-  }
-
   return url.toString();
 }
 
@@ -120,12 +103,6 @@ interface NaverUserResponse {
     name?: string;
     nickname?: string;
   };
-}
-
-interface GoogleUserResponse {
-  sub?: string;
-  name?: string;
-  given_name?: string;
 }
 
 function normalizeDisplayName(raw: string | undefined, fallback: string): string {
@@ -213,32 +190,18 @@ export async function exchangeOAuthCodeForUser(
     };
   }
 
-  if (provider === "naver") {
-    const data = (await userRes.json()) as NaverUserResponse;
-    const rawId = data.response?.id?.trim() ?? "";
-    if (!rawId) {
-      throw new Error("OAUTH_NAVER_ID_MISSING");
-    }
-    const name = normalizeDisplayName(
-      data.response?.name ?? data.response?.nickname,
-      "네이버 회원",
-    );
-    return {
-      id: `naver:${rawId}`,
-      provider: "naver",
-      name,
-    };
-  }
-
-  const data = (await userRes.json()) as GoogleUserResponse;
-  const rawId = data.sub?.trim() ?? "";
+  const data = (await userRes.json()) as NaverUserResponse;
+  const rawId = data.response?.id?.trim() ?? "";
   if (!rawId) {
-    throw new Error("OAUTH_GOOGLE_ID_MISSING");
+    throw new Error("OAUTH_NAVER_ID_MISSING");
   }
-  const name = normalizeDisplayName(data.name ?? data.given_name, "Google 회원");
+  const name = normalizeDisplayName(
+    data.response?.name ?? data.response?.nickname,
+    "네이버 회원",
+  );
   return {
-    id: `google:${rawId}`,
-    provider: "google",
+    id: `naver:${rawId}`,
+    provider: "naver",
     name,
   };
 }
