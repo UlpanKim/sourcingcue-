@@ -236,7 +236,7 @@ export function CheckoutClient({ bootpayClientKey }: CheckoutClientProps) {
         <h1 className="text-2xl font-black text-slate-900 sm:text-3xl">구독 결제</h1>
         <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-extrabold text-blue-900">
           {hasBootpayKey
-            ? "Bootpay 라이트페이 연동 (샌드박스 테스트)"
+            ? "Bootpay 라이트페이 안전결제"
             : "Bootpay 라이트페이 (로컬 시뮬레이션)"}
         </span>
       </div>
