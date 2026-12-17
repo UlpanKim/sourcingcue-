@@ -91,7 +91,7 @@ export function Navbar() {
               소싱원큐
             </span>
             <span className="hidden text-xs font-medium text-slate-500 sm:block">
-              1688 → 쿠팡 원큐 자동화
+              1688 소싱 → 쿠팡 상품 등록을 한번에!
             </span>
           </div>
         </Link>
