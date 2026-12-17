@@ -167,7 +167,7 @@ export default function ProjectWorkspacePage() {
           // Always recompute HTML deterministically from validated schema data
           detailHtml: renderDetailHtml(
             detailRes.data,
-            safeBrand || "셀러원큐 셀렉트",
+            safeBrand || "소싱원큐 셀렉트",
             safeMainImages,
           ),
           mainImages: safeMainImages,
@@ -222,7 +222,7 @@ export default function ProjectWorkspacePage() {
       detailContent: updatedContent,
       detailHtml: renderDetailHtml(
         updatedContent,
-        bundle.brandName || "셀러원큐 셀렉트",
+        bundle.brandName || "소싱원큐 셀렉트",
         bundle.mainImages,
       ),
     });
@@ -233,7 +233,7 @@ export default function ProjectWorkspacePage() {
     const safeId = /^[a-zA-Z0-9_-]{1,40}$/.test(bundle.projectId) ? bundle.projectId : "detail";
     const safeHtml = renderDetailHtml(
       bundle.detailContent,
-      bundle.brandName || "셀러원큐 셀렉트",
+      bundle.brandName || "소싱원큐 셀렉트",
       bundle.mainImages,
     );
     const blob = new Blob([safeHtml], { type: "text/html;charset=utf-8" });

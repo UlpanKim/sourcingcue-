@@ -88,7 +88,7 @@ export function Navbar() {
           </div>
           <div>
             <span className="block text-lg font-extrabold tracking-tight text-slate-900">
-              셀러원큐
+              소싱원큐
             </span>
             <span className="hidden text-xs font-medium text-slate-500 sm:block">
               1688 → 쿠팡 원큐 자동화

@@ -78,10 +78,10 @@ function renderSizeGuideSvg(sizeValue: string): string {
  */
 export function renderDetailHtml(
   content: DetailPageContent,
-  brandName: string = "셀러원큐 셀렉트",
+  brandName: string = "소싱원큐 셀렉트",
   heroOrImages: string | string[] = DEFAULT_HERO_IMAGE_URL,
 ): string {
-  const safeBrand = escapeHtml(brandName.trim() || "셀러원큐 셀렉트");
+  const safeBrand = escapeHtml(brandName.trim() || "소싱원큐 셀렉트");
   const images = resolveImages(heroOrImages);
   const pick = (idx: number) => images[idx % images.length];
   const headlineAlt = content.heroHeadline;

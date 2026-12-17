@@ -135,7 +135,7 @@ function LoginContent() {
 
         {/* Terms & Privacy Notice */}
         <p className="mt-6 text-center text-xs font-medium leading-relaxed text-slate-500">
-          시작하기 버튼을 누르면 무료 월간 계정이 생성(또는 기존 계정 로그인)되며, 셀러원큐의{" "}
+          시작하기 버튼을 누르면 무료 월간 계정이 생성(또는 기존 계정 로그인)되며, 소싱원큐의{" "}
           <Link
             href="/terms"
             className="font-bold text-slate-700 underline underline-offset-2 hover:text-blue-600"

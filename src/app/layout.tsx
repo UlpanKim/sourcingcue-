@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL?.trim() || "https://sourcing1q.com",
   ),
-  title: "셀러원큐 — 1688 링크 하나로 쿠팡 상세페이지까지",
+  title: "소싱원큐 — 1688 링크 하나로 쿠팡 상세페이지까지",
   description:
     "4050 쿠팡 대표님을 위한 원큐 AI 소싱·경쟁사 분석·860px 상세페이지 자동 생성 서비스",
   icons: {
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     apple: "/logo-140x140.png",
   },
   openGraph: {
-    title: "셀러원큐 — 1688 링크 하나로 쿠팡 상세페이지까지",
+    title: "소싱원큐 — 1688 링크 하나로 쿠팡 상세페이지까지",
     description:
       "4050 쿠팡 대표님을 위한 원큐 AI 소싱·경쟁사 분석·860px 상세페이지 자동 생성 서비스",
     url: "/",
-    siteName: "셀러원큐",
+    siteName: "소싱원큐",
     locale: "ko_KR",
     type: "website",
     images: [
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
         url: "/logo-140x140.png",
         width: 140,
         height: 140,
-        alt: "셀러원큐",
+        alt: "소싱원큐",
       },
     ],
   },

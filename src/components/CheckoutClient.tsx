@@ -108,7 +108,7 @@ export function CheckoutClient({ bootpayClientKey }: CheckoutClientProps) {
           method: "카드자동",
           price: totalPrice,
           tax_free: 0,
-          order_name: `셀러원큐 ${plan.nameKo} (${cycle === "monthly" ? "월간" : "연간"})`,
+          order_name: `소싱원큐 ${plan.nameKo} (${cycle === "monthly" ? "월간" : "연간"})`,
           subscription_id: idempotencyKey,
           user: {
             username: buyerName.trim(),
@@ -117,7 +117,7 @@ export function CheckoutClient({ bootpayClientKey }: CheckoutClientProps) {
           items: [
             {
               id: plan.id,
-              name: `셀러원큐 ${plan.nameKo}`,
+              name: `소싱원큐 ${plan.nameKo}`,
               qty: 1,
               price: totalPrice,
             },

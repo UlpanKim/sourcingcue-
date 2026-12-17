@@ -206,7 +206,7 @@ export async function runGeminiSourcingPipeline(
 
   const detailHtml = renderDetailHtml(
     parsed.detailContent,
-    input.brandName || "셀러원큐 셀렉트",
+    input.brandName || "소싱원큐 셀렉트",
     sourced?.mainImages,
   );
 

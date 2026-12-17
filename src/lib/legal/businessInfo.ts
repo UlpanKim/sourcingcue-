@@ -1,5 +1,5 @@
 export const BUSINESS_INFO = {
-  serviceName: "셀러원큐",
+  serviceName: "소싱원큐",
   companyName: "카르디엘",
   ceoName: "김진성",
   businessRegNo: "680-72-00496",
